@@ -1,0 +1,36 @@
+# Dependencias
+node_modules/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+
+# TypeScript
+*.tsbuildinfo
+
+# Archivos de entorno (todos los .env*)
+.env
+.env*
+*.env
+*.env.*
+
+# SQL, WebP y Markdown
+*.sql
+*.SQL
+*.sql.*
+*.webp
+*.WEBP
+*.md
+*.MD
+*.markdown
+
+# Logs y depuración
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+pnpm-debug.*
+
+# Sistema operativo
+.DS_Store
+*.pem
