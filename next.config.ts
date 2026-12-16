@@ -41,6 +41,7 @@ const cspDirectives = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  devIndicators: false,
   images: { unoptimized: true },
   async headers() {
     return [
