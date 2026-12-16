@@ -101,14 +101,51 @@ function sortProducts(list: ProductoPublico[]): ProductoPublico[] {
 }
 
 function readFileAsDataUrl(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') resolve(reader.result);
-      else reject(new Error('No se pudo leer el archivo de imagen.'));
+  const readRaw = () =>
+    new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === 'string') resolve(reader.result);
+        else reject(new Error('No se pudo leer el archivo de imagen.'));
+      };
+      reader.onerror = () => reject(new Error('Error leyendo el comprobante.'));
+      reader.readAsDataURL(file);
+    });
+
+  if (typeof document === 'undefined' || file.size <= 350 * 1024) {
+    return readRaw();
+  }
+
+  return new Promise<string>((resolve, reject) => {
+    const objectUrl = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const maxDim = 1400;
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height, 1));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          URL.revokeObjectURL(objectUrl);
+          readRaw().then(resolve, reject);
+          return;
+        }
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const compressed = canvas.toDataURL('image/jpeg', 0.84);
+        URL.revokeObjectURL(objectUrl);
+        resolve(compressed);
+      } catch {
+        URL.revokeObjectURL(objectUrl);
+        readRaw().then(resolve, reject);
+      }
     };
-    reader.onerror = () => reject(new Error('Error leyendo el comprobante.'));
-    reader.readAsDataURL(file);
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      readRaw().then(resolve, reject);
+    };
+    img.src = objectUrl;
   });
 }
 
