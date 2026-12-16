@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'FullVentasVenezuela — Catálogos en Vivo',
+  title: 'Full Ventas Venezuela — Inventario, Ventas y Tienda Web en Vivo',
   description:
-    'Consulta precios actualizados y disponibilidad de inventario en tiempo real de comercios en Venezuela.',
+    'App móvil y web para comercios en Venezuela: inventario multi-depósito, ventas con escáner de código de barras, tasa BCV automática, pedidos web con QR y asistente IA.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
